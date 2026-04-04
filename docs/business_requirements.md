@@ -1,31 +1,49 @@
-# Business Requirements Document for Northwind Data Warehouse
+# Northwind Business Requirements
 
-# This document describes the business goals and analytical questions for the data warehouse project
+## Business Problem
+
+Northwind needs a single reporting layer that turns transactional sales data into reliable business insight. The current operational database is not designed for fast analysis across products, customers, employees, shipping companies, and time periods, so management needs a warehouse that can support consistent KPI reporting and trend analysis.
+
+## Stakeholders
+
+* Management, who need a high-level view of sales and shipment performance
+* Sales teams, who need customer and product performance insight
+* Operations teams, who need shipment and fulfillment visibility
+* Analysts and BI users, who need a clean star schema for reporting and ad hoc analysis
 
 ## Business Context
-# Northwind is a trading company that sells food products to customers around the world
-# Customers place orders for products and those orders are shipped by shipping companies
-# Employees act as sales representatives managing customer relationships and orders
+
+Northwind is a trading company that sells food products to customers around the world. Customers place orders for products, employees manage customer relationships and sales activity, and shipping companies fulfill deliveries.
 
 ## Business Objective
-# The company wants to analyze sales performance and shipment activity
-# The goal is to understand how products, customers, employees, and shipping companies impact sales and shipments
-# The insights will help management make better decisions about product performance and operational efficiency
 
-## Key Business Questions
-# Which products generate the highest revenue
-# Which customers place the most orders
-# Which employees generate the most sales
-# Which shipping companies handle the most shipments
-# How do sales change over time
+The data warehouse should support analysis of sales performance and shipment activity. The main goal is to understand how products, customers, employees, and shipping companies affect revenue, order volume, and operational efficiency.
 
-## Key Business Metrics
-# Total orders
-# Total quantity sold
-# Total revenue
-# Average order value
-# Shipment count
+## Warehouse Scope
+
+The warehouse will use a star schema centered on `fact_sales` with the following dimensions:
+
+* `dim_customers`
+* `dim_products`
+* `dim_orders`
+* `dim_date`
+
+## Business Questions
+
+* Which products generate the highest revenue?
+* Which customers place the most orders?
+* Which employees generate the most sales?
+* Which shipping companies handle the most shipments?
+* How do sales change over time?
+
+## KPIs
+
+* Total Orders: total number of orders placed
+* Total Quantity Sold: total number of product units sold
+* Total Revenue: total sales revenue generated
+* Average Order Value: average revenue per order
+* Shipment Count: total number of shipped order line items
 
 ## Analytical Focus
-# The data warehouse will focus on shipment metrics and product sales
-# These metrics will later support analytical queries and dashboards
+
+The warehouse will prioritize product sales, customer activity, employee performance, shipment trends, and time-based sales analysis. These outputs should support reporting, KPI tracking, and future dashboard development.
