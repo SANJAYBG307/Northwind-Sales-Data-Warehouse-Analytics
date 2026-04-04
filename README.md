@@ -15,16 +15,18 @@ The goal is to enable efficient reporting, business insights, and data-driven de
   * **Fact Table:** `fact_sales`
   * **Dimension Tables:**
 
-    * `dim_customers`
-    * `dim_products`
-    * `dim_orders`
-    * `dim_date`
+    * `dim_customer`
+    * `dim_product`
+    * `dim_employee`
+    * `dim_shipper`
 
 * Designed for:
 
   * Faster query performance
   * Scalability
   * Easy integration with BI tools
+
+* Time-based analysis is derived from `order_date` in the fact table.
 
 ---
 
@@ -85,23 +87,31 @@ SQL analysis answers key business questions:
 
 ```
 northwind-data-warehouse/
-├── analytics/
-│   └── analytical_queries.sql          # KPI and business question queries
-├── diagrams/
-│   ├── star_schema.md                  # Star schema visual design
-│   └── warehouse_architecture.md       # ETL and warehouse architecture
+├── data/
+│   └── source/
+│       └── northwindmysql.sql          # Source OLTP database dump
 ├── docs/
-│   ├── business_requirements.md        # Business goals and metrics
-│   └── data_dictionary.md              # Field definitions and data types
-├── source data/
-│   └── northwindmysql.sql              # Source OLTP database dump
+│   ├── architecture/
+│   │   └── warehouse_architecture.md   # Warehouse layers and file organization
+│   ├── assets/
+│   │   └── diagrams/
+│   │       ├── star_schema.png         # Visual star schema diagram
+│   │       └── warehouse_architecture.png # Warehouse architecture diagram
+│   ├── insights/
+│   │   └── warehouse_insights.md       # KPI results and business findings
+│   ├── modeling/
+│   │   ├── data_dictionary.md          # Field definitions and data types
+│   │   └── star_schema_design.md       # Dimensional model documentation
+│   └── requirements/
+│       └── business_requirements.md    # Business goals and metrics
 ├── sql/
-│   └── explore_source_database.sql     # Source table exploration
-├── warehouse/
-│   └── star_schema_design.md           # Dimensional model documentation
-├── warehouse_sql/
-│   ├── load_dimensions.sql             # Dimension table creation and loading
-│   └── load_fact_shipments.sql         # Fact table creation and loading
+│   ├── analytics/
+│   │   └── analytical_queries.sql      # KPI and business question queries
+│   ├── etl/
+│   │   ├── load_dimensions.sql         # Dimension table creation and loading
+│   │   └── load_fact_sales.sql         # Fact table creation and loading
+│   └── exploration/
+│       └── explore_source_database.sql # Source table exploration
 └── README.md                            # This file
 ```
 

@@ -23,10 +23,12 @@ The data warehouse should support analysis of sales performance and shipment act
 
 The warehouse will use a star schema centered on `fact_sales` with the following dimensions:
 
-* `dim_customers`
-* `dim_products`
-* `dim_orders`
-* `dim_date`
+* `dim_customer`
+* `dim_product`
+* `dim_employee`
+* `dim_shipper`
+
+Time-based analysis is derived from `order_date` in the fact table.
 
 ## Business Questions
 

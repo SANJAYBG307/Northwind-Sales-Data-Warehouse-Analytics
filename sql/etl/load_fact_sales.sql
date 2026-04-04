@@ -1,12 +1,12 @@
--- This script creates and loads the fact_shipments table for the data warehouse
--- The fact table stores shipment and sales metrics derived from orders and order_details
+-- This script creates and loads the fact_sales table for the data warehouse
+-- The fact table stores sales metrics derived from orders and order details
 
 USE northwind_dw; -- Ensure the fact table is created in the warehouse database
 
-DROP TABLE IF EXISTS fact_shipments;
-CREATE TABLE fact_shipments (shipment_id INT AUTO_INCREMENT PRIMARY KEY, order_id INT, order_date DATE, product_key INT, customer_key INT, employee_key INT, shipper_key INT, quantity INT, unit_price DECIMAL(10,2), discount DECIMAL(4,2), revenue DECIMAL(12,2)); -- Create the central fact table storing shipment metrics and foreign keys
+DROP TABLE IF EXISTS fact_sales;
+CREATE TABLE fact_sales (sales_id INT AUTO_INCREMENT PRIMARY KEY, order_id INT, order_date DATE, product_key INT, customer_key INT, employee_key INT, shipper_key INT, quantity INT, unit_price DECIMAL(10,2), discount DECIMAL(4,2), revenue DECIMAL(12,2)); -- Create the central fact table storing sales metrics and foreign keys
 
-INSERT INTO fact_shipments (order_id, order_date, product_key, customer_key, employee_key, shipper_key, quantity, unit_price, discount, revenue)
+INSERT INTO fact_sales (order_id, order_date, product_key, customer_key, employee_key, shipper_key, quantity, unit_price, discount, revenue)
 SELECT
 o.OrderID, -- Extract the order identifier from the orders table
 o.OrderDate, -- Store the order date in the warehouse for time-based analysis

@@ -2,11 +2,11 @@
 
 # This document explains the meaning of each table and column in the warehouse
 
-## fact_shipments
+## fact_sales
 
-# Stores measurable shipment and sales events
+# Stores measurable sales events at the order-line level
 
-shipment_id - Unique identifier for each shipment record
+sales_id - Unique identifier for each sales fact record
 order_id - Identifier of the order from the source system
 order_date - Date when the order was placed in the source system
 product_key - Surrogate key linking to the product dimension

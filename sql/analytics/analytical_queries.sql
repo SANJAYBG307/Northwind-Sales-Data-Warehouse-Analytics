@@ -8,23 +8,23 @@ USE northwind_dw;
 
 -- Total number of orders placed
 SELECT COUNT(DISTINCT order_id) AS total_orders
-FROM fact_shipments;
+FROM fact_sales;
 
 -- Total quantity of products sold across all orders
 SELECT SUM(quantity) AS total_quantity_sold
-FROM fact_shipments;
+FROM fact_sales;
 
 -- Total revenue generated across all orders
 SELECT ROUND(SUM(revenue), 2) AS total_revenue
-FROM fact_shipments;
+FROM fact_sales;
 
 -- Average order value (revenue per unique order)
 SELECT ROUND(SUM(revenue) / COUNT(DISTINCT order_id), 2) AS avg_order_value
-FROM fact_shipments;
+FROM fact_sales;
 
 -- Total shipment count (number of order line items shipped)
 SELECT COUNT(*) AS shipment_count
-FROM fact_shipments;
+FROM fact_sales;
 
 -- ============================================================
 -- BUSINESS QUESTION 1: Which products generate the highest revenue?
@@ -34,7 +34,7 @@ SELECT
     dp.category,
     SUM(fs.quantity)          AS total_quantity_sold,
     ROUND(SUM(fs.revenue), 2) AS total_revenue
-FROM fact_shipments fs
+FROM fact_sales fs
 JOIN dim_product dp ON fs.product_key = dp.product_key
 GROUP BY dp.product_key, dp.product_name, dp.category
 ORDER BY total_revenue DESC;
@@ -48,7 +48,7 @@ SELECT
     dc.country,
     COUNT(DISTINCT fs.order_id) AS total_orders,
     ROUND(SUM(fs.revenue), 2)   AS total_revenue
-FROM fact_shipments fs
+FROM fact_sales fs
 JOIN dim_customer dc ON fs.customer_key = dc.customer_key
 GROUP BY dc.customer_key, dc.company_name, dc.city, dc.country
 ORDER BY total_orders DESC;
@@ -61,7 +61,7 @@ SELECT
     de.title,
     COUNT(DISTINCT fs.order_id) AS total_orders,
     ROUND(SUM(fs.revenue), 2)   AS total_revenue
-FROM fact_shipments fs
+FROM fact_sales fs
 JOIN dim_employee de ON fs.employee_key = de.employee_key
 GROUP BY de.employee_key, de.employee_name, de.title
 ORDER BY total_revenue DESC;
@@ -74,7 +74,7 @@ SELECT
     COUNT(DISTINCT fs.order_id)  AS total_orders_handled,
     COUNT(*)                     AS total_shipment_lines,
     ROUND(SUM(fs.revenue), 2)    AS total_revenue_shipped
-FROM fact_shipments fs
+FROM fact_sales fs
 JOIN dim_shipper ds ON fs.shipper_key = ds.shipper_key
 GROUP BY ds.shipper_key, ds.company_name
 ORDER BY total_orders_handled DESC;
@@ -87,6 +87,6 @@ SELECT
     MONTH(fs.order_date)          AS order_month,
     COUNT(DISTINCT fs.order_id)   AS total_orders,
     ROUND(SUM(fs.revenue), 2)     AS monthly_revenue
-FROM fact_shipments fs
+FROM fact_sales fs
 GROUP BY YEAR(fs.order_date), MONTH(fs.order_date)
 ORDER BY order_year ASC, order_month ASC;

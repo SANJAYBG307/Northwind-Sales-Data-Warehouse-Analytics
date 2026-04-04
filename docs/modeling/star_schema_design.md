@@ -4,17 +4,17 @@
 
 ## Fact Table
 
-# fact_shipments stores measurable business events related to product shipments and sales
+# fact_sales stores measurable business events related to product sales
 # Each record represents a single product sold within an order
 
-fact_shipments
-- shipment_id
+fact_sales
+- sales_id
 - order_id
 - product_key
 - customer_key
 - employee_key
 - shipper_key
-- order_date_key
+- order_date
 - quantity
 - unit_price
 - discount
@@ -54,13 +54,3 @@ dim_shipper
 - shipper_key
 - shipper_id
 - company_name
-
-# dim_date stores calendar information for analytical queries
-
-dim_date
-- date_key
-- full_date
-- year
-- quarter
-- month
-- day
